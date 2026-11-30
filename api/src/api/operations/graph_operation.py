@@ -15,7 +15,7 @@ class GraphOperation(ABC):
             if self.matches(node)
         ]
 
-        return graph.subgraph(matching_ids)
+       return graph.subgraph(matching_ids)
 
     @abstractmethod
     def matches(self, node: Node) -> bool:
