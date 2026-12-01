@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stub-plugins"
+version = "0.1.0"
+description = "Stub plugins for integration testing"
+requires-python = ">=3.12"
+dependencies = [
+    "api>=0.1.0"
+]
+
+[project.entry-points."sok_graph.datasources"]
+stub_source = "stub_plugins.datasource:StubDataSource"
+
+[project.entry-points."sok_graph.visualizers"]
+stub_visualizer = "stub_plugins.visualizer:StubVisualizer"
+
+[tool.setuptools.packages.find]
+where = ["src"]
