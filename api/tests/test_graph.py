@@ -299,3 +299,18 @@ def test_has_cycle_detects_a_cycle_in_a_later_component_and_empty_graph():
 
     assert graph.has_cycle()
     assert not Graph().has_cycle()
+def test_add_edge_with_missing_source_raises_and_changes_nothing():
+    graph = _graph_with_nodes("a")
+
+    with pytest.raises(NotFoundError, match="missing"):
+        graph.add_edge(Edge("edge", "missing", "a"))
+
+    assert graph.edges == {}
+    assert graph.edges_for("a") == []
+
+
+def test_add_edge_reports_missing_source_before_missing_target():
+    graph = Graph()
+
+    with pytest.raises(NotFoundError, match="source-node"):
+        graph.add_edge(Edge("edge", "source-node", "target-node"))
