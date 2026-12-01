@@ -128,24 +128,32 @@ def test_repr_includes_edge_identity_endpoints_and_attributes():
     )
 
 
-def test_copy_preserves_node_values_without_sharing_attributes():
+def test_node_copy_is_equal_but_independent_in_both_directions():
     node = Node("node", {"color": "blue"})
 
     copied = node.copy()
-    node.set_attribute("color", "red")
-
     assert copied == node
     assert copied is not node
+
+    node.set_attribute("color", "red")
     assert copied.attributes == {"color": "blue"}
 
+    copied.set_attribute("color", "green")
+    assert node.attributes == {"color": "red"}
+    assert copied.attributes == {"color": "green"}
 
-def test_copy_preserves_edge_values_without_sharing_attributes():
+
+def test_edge_copy_is_equal_but_independent_in_both_directions():
     edge = Edge("edge", "source", "target", {"weight": 2})
 
     copied = edge.copy()
-    edge.set_attribute("weight", 3)
-
     assert copied == edge
     assert copied is not edge
     assert (copied.source, copied.target) == ("source", "target")
+
+    edge.set_attribute("weight", 3)
     assert copied.attributes == {"weight": 2}
+
+    copied.set_attribute("weight", 4)
+    assert edge.attributes == {"weight": 3}
+    assert copied.attributes == {"weight": 4}
