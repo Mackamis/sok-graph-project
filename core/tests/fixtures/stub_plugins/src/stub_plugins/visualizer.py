@@ -5,7 +5,7 @@ from api.plugins import VisualizerPlugin
 
 
 class StubVisualizer(VisualizerPlugin):
-    """Returns a predefined HTML string."""
+    """Renders node names from the received graph."""
 
     def name(self) -> str:
         return "Stub Visualizer"
@@ -14,4 +14,9 @@ class StubVisualizer(VisualizerPlugin):
         return "stub_visualizer"
 
     def render(self, graph: Graph) -> str:
-        return "<div>Stub graph visualization</div>"
+        names = [
+            node.attributes["name"]
+            for node in graph.nodes.values()
+        ]
+
+        return f"<div>{' and '.join(names)}</div>"
