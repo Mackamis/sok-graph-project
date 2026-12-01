@@ -1,0 +1,1 @@
+"""Core platform for graph processing and plugin communication."""

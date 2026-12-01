@@ -9,7 +9,7 @@ class GraphOperation(ABC):
     """
 
     def apply(self, graph: Graph) -> Graph:
-       matching_ids = [
+        matching_ids = [
             node.id
             for node in graph.nodes.values()
             if self.matches(node)
