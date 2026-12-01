@@ -11,6 +11,12 @@ from .exceptions import (
 )
 from .model import AttrValue, Edge, Graph, Node
 
+from .operations import (
+    GraphOperation,
+    SearchOperation,
+    FilterOperation,
+)
+
 __all__ = [
     "AttrValue",
     "DuplicateIdError",
@@ -23,4 +29,5 @@ __all__ = [
     "Node",
     "NodeHasEdgesError",
     "NotFoundError",
+    "operations"
 ]
